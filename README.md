@@ -13,8 +13,8 @@ A one-page concept preview made by Dmitriy. It is not the official site and is n
 - One short parent testimonial, quoted from the current site.
 
 ## What the owner should confirm
-- **Years of experience:** the home page says 30, the About page says 26. The preview gives only the 1995 degree.
-- **Team size:** the home page says close to 18 therapists in Brooklyn and 12 in Queens, the About page says 15 and 10. No number is used.
+- **Years of experience:** the home page says 30, the About page says 26. The preview says "more than 25 years", true either way.
+- **Team size:** the home page says close to 18 therapists in Brooklyn and 12 in Queens, the About page says 15 and 10. The preview says "more than 20 therapists", true either way.
 - **Insurance:** the home page list and the Services page differ. Services calls Anthem/Empire and UHC commercial plans out of network, and names United Health Care Community Plan. The preview shows the home page list and tells parents to confirm.
 - **Queens sessions:** the home page says center-based in both boroughs, the Services page says center-based in Brooklyn only.
 - The site writes "Peabody DSM-2". This may mean the Peabody scales (PDMS-2), so the preview says only "Peabody fine motor and visual-motor testing".
@@ -26,3 +26,6 @@ A one-page concept preview made by Dmitriy. It is not the official site and is n
 
 ## Photos
 The rainbow logo in the header is theirs. It may be based on stock art, so please confirm it is licensed. All photos are from the current website. The portrait is the one on its home and About pages.
+
+## Why it looks this way (reworked 2026-12-25)
+Their current site opens on a full-screen gym photo and names Miriam's years, team and training. The first preview shrank the photo and dropped those facts, so it felt smaller than what they have. Now the gym fills the first screen, with team size, the Google rating (5.0 from 11 reviews, read 2026-12-25) and the phone number.
