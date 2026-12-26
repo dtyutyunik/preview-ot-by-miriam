@@ -29,3 +29,5 @@ The rainbow logo in the header is theirs. It may be based on stock art, so pleas
 
 ## Why it looks this way (reworked 2026-12-25)
 Their current site opens on a full-screen gym photo and names Miriam's years, team and training. The first preview shrank the photo and dropped those facts, so it felt smaller than what they have. Now the gym fills the first screen, with team size, the Google rating (5.0 from 11 reviews, read 2026-12-25) and the phone number.
+
+After GPT's review on 2026-12-26: the Call / Ask bar shows on the first phone screen, the headline says children's occupational therapy in Brooklyn and Queens, more of the gym photo shows, and the insurance warning is in one place.
