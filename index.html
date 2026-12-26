@@ -112,7 +112,7 @@ textarea{width:100%;min-height:440px;border:2px solid var(--ink);border-radius:2
 html{scroll-padding-bottom:96px}
 body{font-size:17px}.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .wrap{padding:0 18px}
-.hero{display:block;min-height:0;padding-bottom:64px;border-radius:0 0 50% 50%/0 0 40px 40px}.hero::after{display:none}.hero .photo{position:static;display:block;width:100%;height:auto;aspect-ratio:1.3;margin:2px 0 26px}
+.hero{display:block;min-height:0;padding-bottom:64px;border-radius:0 0 50% 50%/0 0 40px 40px}.hero::after{display:none}.hero .photo{position:static;display:block;width:100%;height:auto;aspect-ratio:1.55;margin:2px 0 26px}
 .top{padding-top:16px;padding-bottom:10px}.brand{font-size:19px;gap:14px}.brand img{width:92px;padding:5px 6px}.top nav a{font-size:16px}
 .meet .wrap,.explore .head,.prints .wrap,.serve .wrap,.pay .wrap,.ask-sec .wrap,.visit .wrap>div{grid-template-columns:1fr}
 .hero .in{padding-top:0}.hero .in>div{max-width:none}.top nav a{white-space:nowrap}.hero h1{font-size:min(8.5vw,40px)}.hero p{font-size:18px;margin:16px 0 22px}
@@ -124,8 +124,8 @@ body{font-size:17px}.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom)
 .aslist ol{columns:1}
 .prints{padding:64px 0 40px}.prints .wrap{gap:36px}.stack{height:430px;order:2}.stack .a{height:240px;width:86%}.stack .b{height:240px;width:48%}.stack .c{height:180px;width:46%;left:0;bottom:16px}.stack img{border-width:7px}
 .serve{padding:62px 0 80px;border-radius:0 0 50% 50%/0 0 40px 40px}.serve .wrap{gap:36px}.eval{padding:26px 22px}
-.pay{padding:62px 0}.pay ul{column-gap:22px}
-.ask-sec{padding:64px 0 60px;border-radius:50% 50% 0 0/34px 34px 0 0}.ask-sec .acts .btn{flex:1 1 45%;padding:12px 14px}
+.pay{padding:62px 0}.pay ul{columns:1}
+.ask-sec{padding:64px 0 60px;border-radius:50% 50% 0 0/34px 34px 0 0}.ask-sec .acts .btn{flex:1 1 45%;padding:12px 14px}textarea{min-height:370px}
 .visit{padding:60px 0 50px}.visit .wrap>div{gap:34px}
 .dock{display:flex;gap:10px;position:fixed;z-index:40;left:0;right:0;bottom:0;background:var(--cream);border-top:1px solid #c9d3d2;padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
 .dock.away{visibility:hidden}
@@ -176,7 +176,7 @@ body{font-size:17px}.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom)
 <section class="serve" id="services"><div class="wrap">
 <div><h2>What we work on</h2><ul class="areas"><li>Sensory integration</li><li>Reflex integration, including MNRI</li><li>Fine motor and handwriting skills</li><li>Gross and fine motor coordination</li><li>Visual-motor skills</li></ul></div>
 <div class="eval"><h3>It starts with an evaluation</h3><p>Every child has a thorough evaluation when services begin. It can include:</p><ul><li>A full occupational therapy evaluation, for children of all ages</li><li>A sensory profile questionnaire for parents</li><li>Reflex integration testing</li><li>Peabody fine motor and visual-motor testing</li><li>DTVP visual perceptual testing</li></ul></div>
-<blockquote class="quote">"My child is thrilled to go to each session."<footer>Rivki H., from the parent testimonials on the current website</footer></blockquote>
+<blockquote class="quote">"My child is thrilled to go to each session."<footer>Rivki H., parent</footer></blockquote>
 </div></section>
 
 <section class="pay" id="insurance"><div class="wrap">
@@ -211,7 +211,7 @@ body{font-size:17px}.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom)
 <p style="margin:18px 0 0"><a class="big" href="tel:+17187553218">718-755-3218</a><br><a class="mailto" href="mailto:miriampeykar@gmail.com">miriampeykar@gmail.com</a></p></div>
 </div></div></section>
 </main>
-<footer class="foot"><div class="wrap"><p>Occupational Therapy by Miriam PC, Brooklyn and Queens</p><p class="legal">Concept preview by Dmitriy, not the official site of Occupational Therapy by Miriam and not affiliated with it. Photos are from the business's current website. Details were copied from its public pages on December 22, 2026.</p></div></footer>
+<footer class="foot"><div class="wrap"><p>Occupational Therapy by Miriam PC, Brooklyn and Queens</p><p class="legal">Concept preview by Dmitriy, not the official site of Occupational Therapy by Miriam and not affiliated with it. Photos and the parent testimonial are from the business's current website. Details were copied from its public pages on December 22, 2026.</p></div></footer>
 <nav class="dock" aria-label="Quick actions"><a href="tel:+17187553218">Call</a><a href="#ask">Ask a question</a></nav>
 <script>
 (()=>{
@@ -245,8 +245,8 @@ const mail=()=>{const l=document.querySelector('[name=loc]:checked').value;$('#m
 $('#form').addEventListener('change',build);
 $('#text').addEventListener('input',()=>{edited=$('#text').value!==base;if(!edited)build();stale();mail();ask()});
 $('#copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText($('#text').value);ok=true}catch(e){$('#text').select();try{ok=document.execCommand('copy')}catch(_){}}$('#status').textContent=ok?'Copied. Nothing has been sent.':'Select the text above and copy it.'};
-// The dock steps aside while the hero buttons or the message buttons are already on screen.
-if('IntersectionObserver' in window){const on=new Set(),dock=$('.dock'),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));dock.classList.toggle('away',on.size>0)});[$('.hero .acts'),$('#mail').parentNode].forEach(e=>io.observe(e))}
+// The dock steps aside while the hero buttons or the message buttons are fully on screen.
+if('IntersectionObserver' in window){const on=new Set(),dock=$('.dock'),io=new IntersectionObserver(es=>{es.forEach(e=>e.intersectionRatio>.98?on.add(e.target):on.delete(e.target));dock.classList.toggle('away',on.size>0)},{threshold:[0,.99]});[$('.hero .acts'),$('#mail').parentNode].forEach(e=>io.observe(e))}
 
 const ny=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})),d=ny.getDay(),m=ny.getHours()*60+ny.getMinutes(),end=d===5?960:d===6?0:1080;
 $('#open').textContent=!end?'Closed today':m>=540&&m<end?'Open now':'Closed now';
